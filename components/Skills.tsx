@@ -80,7 +80,7 @@ export default function Skills() {
           Technical expertise across the full development stack - Click on any category to explore detailed skills
         </p>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
           {skillCategories.map((category, index) => {
             const Icon = category.icon;
             const isOpen = openDropdown === category.title;
@@ -88,16 +88,22 @@ export default function Skills() {
             return (
               <div
                 key={category.title}
-                className="glass rounded-xl overflow-hidden hover:bg-white/15 transition-all hover:scale-[1.02] group border border-white/10"
+                className={`glass rounded-xl overflow-hidden transition-all group border border-white/10 relative ${
+                  isOpen ? 'bg-white/15' : 'hover:bg-white/15 hover:scale-[1.02]'
+                }`}
                 style={{
                   opacity: 0,
                   animation: `fade-in 0.6s ease-out forwards ${index * 100}ms`,
+                  zIndex: isOpen ? 10 : 1,
                 }}
               >
                 {/* Header - Clickable */}
                 <div 
                   className="p-6 cursor-pointer"
-                  onClick={() => toggleDropdown(category.title)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleDropdown(category.title);
+                  }}
                 >
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-3">

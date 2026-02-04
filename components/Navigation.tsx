@@ -14,19 +14,11 @@ const navItems = [
 ];
 
 export default function Navigation() {
-  const [darkMode, setDarkMode] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const pathname = usePathname();
 
   useEffect(() => {
-    const isDark = localStorage.getItem("theme") === "dark" || 
-      (!localStorage.getItem("theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    setDarkMode(isDark);
-    if (isDark) {
-      document.documentElement.classList.add("dark");
-    }
-
     // Intersection Observer for active section
     const observer = new IntersectionObserver(
       (entries) => {
@@ -45,13 +37,6 @@ export default function Navigation() {
 
     return () => observer.disconnect();
   }, []);
-
-  const toggleDarkMode = () => {
-    const newMode = !darkMode;
-    setDarkMode(newMode);
-    document.documentElement.classList.toggle("dark");
-    localStorage.setItem("theme", newMode ? "dark" : "light");
-  };
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -99,17 +84,6 @@ export default function Navigation() {
             >
               <FileDown className="w-4 h-4" />
               📄 Resume
-            </button>
-            <button
-              onClick={toggleDarkMode}
-              className="p-3 rounded-xl bg-gradient-to-r from-blue-500/20 to-amber-500/20 hover:from-blue-500/30 hover:to-amber-500/30 transition-all duration-300 border border-blue-400/30 backdrop-blur-sm"
-              aria-label="Toggle dark mode"
-            >
-              {darkMode ? (
-                <Sun className="w-5 h-5 text-amber-300" />
-              ) : (
-                <Moon className="w-5 h-5 text-blue-300" />
-              )}
             </button>
           </div>
         </div>

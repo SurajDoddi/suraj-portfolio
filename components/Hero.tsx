@@ -18,7 +18,7 @@ export default function Hero() {
   const [showConnectModal, setShowConnectModal] = useState(false);
 
   return (
-    <section id="hero" className="min-h-screen flex flex-col items-center justify-center px-6 relative overflow-hidden">
+    <section id="hero" className="h-screen flex flex-col items-center justify-center px-6 relative overflow-hidden">
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-20 left-10 w-20 h-20 bg-gradient-to-r from-purple-400 to-violet-400 rounded-full opacity-20 animate-float"></div>
@@ -27,16 +27,16 @@ export default function Hero() {
         <div className="absolute bottom-20 right-1/3 w-18 h-18 bg-gradient-to-r from-indigo-400 to-blue-400 rounded-full opacity-25 animate-float" style={{ animationDelay: '1s' }}></div>
       </div>
 
-      <div className="max-w-4xl w-full text-center space-y-8 animate-fade-in relative z-10">
+      <div className="max-w-4xl w-full text-center space-y-5 animate-fade-in relative z-10 py-6">
         {/* Profile Image */}
-        <div className="relative inline-block mb-8">
-          <div className="w-56 h-56 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-gradient-to-r from-purple-400 to-violet-400 shadow-2xl mx-auto animate-glow">
+        <div className="relative inline-block mb-4">
+          <div className="w-48 h-48 md:w-52 md:h-52 rounded-full overflow-hidden border-4 border-purple-400/50 shadow-2xl mx-auto animate-glow">
             <div className="absolute inset-0 bg-gradient-to-r from-purple-400/20 to-violet-400/20 rounded-full"></div>
             <div 
               className="w-full h-full bg-cover bg-no-repeat relative z-10"
               style={{
-                backgroundImage: 'url(/profile.jpg)',
-                backgroundPosition: 'center 25%',
+                backgroundImage: 'url(/profile.jpg?v=3)',
+                backgroundPosition: 'center center',
                 backgroundSize: 'cover'
               }}
             />
@@ -44,39 +44,39 @@ export default function Hero() {
         </div>
 
         {/* Introduction */}
-        <div className="space-y-5">
-          <p className="text-base md:text-lg text-purple-300 font-medium uppercase tracking-wider animate-bounce">
+        <div className="space-y-3">
+          <p className="text-base md:text-lg text-purple-300 font-medium uppercase tracking-wider">
             👋 Hi, I'm
           </p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
             <span className="gradient-text animate-glow">Suraj Doddi</span>
           </h1>
-          <p className="text-lg md:text-xl text-violet-200 font-medium max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg md:text-xl text-violet-200 font-medium max-w-2xl mx-auto leading-snug">
             🚀 Software Engineer & Data Scientist
           </p>
-          <p className="text-base text-purple-300 max-w-2xl mx-auto">
+          <p className="text-base md:text-lg text-purple-300 max-w-2xl mx-auto">
             Building scalable systems and data-driven solutions
           </p>
         </div>
 
         {/* Navigation Buttons */}
-            <div className="flex flex-wrap gap-4 justify-center pt-10 max-w-4xl mx-auto">
+            <div className="flex flex-wrap gap-4 justify-center pt-6 max-w-4xl mx-auto">
               {navigationButtons.map((button, index) => {
                 const Icon = button.icon;
                 return (
                   <Link
                     key={button.href}
                     href={button.href}
-                    className="group relative flex items-center gap-3 px-8 py-4 glass rounded-2xl hover:scale-110 transition-all duration-300 border-2 border-gradient-to-r hover:shadow-2xl hover:shadow-purple-500/50"
+                    className="group relative flex items-center gap-2.5 px-6 py-3 glass rounded-xl hover:scale-105 transition-all duration-300 border-2 border-gradient-to-r hover:shadow-xl hover:shadow-purple-500/50"
                     style={{
                       opacity: 0,
                       animation: `fade-in 0.8s ease-out forwards ${index * 100}ms`,
                     }}
                   >
-                    <div className={`p-2 bg-gradient-to-br ${button.gradient} rounded-xl group-hover:scale-125 transition-transform shadow-lg`}>
+                    <div className={`p-2 bg-gradient-to-br ${button.gradient} rounded-lg group-hover:scale-110 transition-transform shadow-lg`}>
                       <Icon className="w-5 h-5 text-white" />
                     </div>
-                    <span className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
+                    <span className="text-sm md:text-base font-bold text-white group-hover:text-purple-300 transition-colors">
                       {button.label}
                     </span>
                   </Link>
@@ -85,12 +85,11 @@ export default function Hero() {
             </div>
 
         {/* Let's Connect Button */}
-        <div className="flex justify-center pt-8">
+        <div className="flex justify-center pt-5">
           <button
             onClick={() => setShowConnectModal(true)} 
-            className="group px-10 py-4 bg-gradient-to-r from-purple-500 via-violet-500 to-blue-500 hover:from-purple-600 hover:via-violet-600 hover:to-blue-600 rounded-2xl font-bold text-white text-lg shadow-2xl transition-all duration-300 flex items-center gap-3 hover:scale-105 animate-glow"
+            className="group px-10 py-3.5 bg-gradient-to-r from-purple-500 via-violet-500 to-blue-500 hover:from-purple-600 hover:via-violet-600 hover:to-blue-600 rounded-xl font-bold text-white text-lg shadow-xl transition-all duration-300 flex items-center gap-2 hover:scale-105 animate-glow"
           >
-            <Mail className="w-5 h-5 group-hover:rotate-12 transition-transform" />
             💬 Let's Chat
           </button>
         </div>

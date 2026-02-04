@@ -14,9 +14,20 @@ export const skills = {
   frontend: ["React", "Next.js", "Tailwind CSS", "HTML/CSS"],
   backend: ["Node.js", "Express", "REST APIs", "GraphQL"],
   databases: ["PostgreSQL", "MySQL", "MongoDB"],
-  cloud: ["AWS (RDS, S3, Lambda, EC2)", "Docker"],
+  cloud: [
+    "AWS (Lambda, API Gateway, RDS, DynamoDB, S3, EC2, CloudWatch)",
+    "Docker",
+    "GitHub Actions (CI/CD)",
+    "Serverless Architecture",
+    "Microservices Architecture",
+    "Event-Driven Systems",
+    "RESTful API Design",
+    "Monitoring & Observability",
+    "Infrastructure Design",
+    "Performance Optimization"
+  ],
   ml: ["XGBoost", "Natural Language Processing", "Scikit-learn", "TensorFlow", "Keras", "Computer Vision", "OpenCV", "Deep Learning", "Neural Networks", "Image Processing", "Sentiment Analysis", "Classification"],
-  tools: ["Git", "GitHub Actions", "Tableau", "Power BI", "Cypress"],
+  tools: ["Git", "Tableau", "Power BI", "Cypress"],
 };
 
 export const projects = [
@@ -79,16 +90,31 @@ export const projects = [
 
 export const experience = [
   {
+    id: "uf-research-assistant",
+    role: "Graduate Research Assistant – Cloud Architecture & Data Platforms",
+    organization: "University of Florida",
+    location: "Gainesville, FL",
+    period: "Nov 2025 – Present",
+    highlights: [
+      "Lead cloud-native platform development for a research system serving 400+ participants across active health campaigns",
+      "Modernize the React-based ROAMM platform, improving campaign workflows and analytics dashboards while reducing UI-related support tickets by 20%",
+      "Architect serverless backend pipelines using AWS Lambda and RESTful APIs to process telemetry and participant metrics, reducing dashboard latency by 35% and enabling near real-time analytics",
+      "Integrate OpenAI API and LangChain-driven LLM workflows to enable natural language querying and automated summarization of smartwatch data",
+      "Apply BERT-based models to correlate survey responses with physiological signals, strengthening early risk detection and research-driven insights",
+    ],
+  },
+  {
     id: "research-assistant",
-    role: "Research Assistant",
+    role: "Machine Learning Engineer (Applied Research)",
     organization: "Bennett University",
     location: "Delhi, India",
     period: "Mar 2024 – Aug 2025",
     highlights: [
-      "Conducted research on machine learning applications for early cancer detection using clinical and genomic data",
-      "Benchmarked multiple ML models (SVM, Random Forest, Neural Networks) achieving best F1 score with SVM",
-      "Published research findings in peer-reviewed journals",
-      "Collaborated with medical professionals to validate model predictions",
+      "Developed end-to-end machine learning pipelines on large-scale clinical and genomic datasets using Python, TensorFlow, PyTorch, and SQL",
+      "Performed statistical modeling, hypothesis testing, and controlled experiments to evaluate predictive accuracy",
+      "Benchmarked SVM, Random Forest, and XGBoost models across engineered features",
+      "Achieved 98% F1-score and reduced Log Loss to 0.69 through systematic hyperparameter optimization",
+      "Contributed to peer-reviewed research validating scalable ML methodologies",
     ],
   },
   {
